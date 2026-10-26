@@ -18,17 +18,17 @@ folder of my cs-practice repository. Each file is a standalone program with a
 
 ### c
 ```sh
-gcc -std=c99 -Wall -o leetcode01_two_sum c/leetcode01_two_sum.c && ./leetcode01_two_sum
+gcc -std=c99 -Wall -o leetcode_0001_two_sum c/leetcode_0001_two_sum.c && ./leetcode_0001_two_sum
 ```
 
 ### c++
 ```sh
-g++ -std=c++11 -o leetcode198_house_robber cpp/leetcode198_house_robber.cpp && ./leetcode198_house_robber
+g++ -std=c++11 -o leetcode_0198_house_robber cpp/leetcode_0198_house_robber.cpp && ./leetcode_0198_house_robber
 ```
 
 ### python
 ```sh
-python3 python3/leetcode198_house_robber.py
+python3 python3/leetcode_0198_house_robber.py
 ```
 
 Compiled programs are ignored by `.gitignore`, so they can be built next to the
