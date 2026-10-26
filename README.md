@@ -1,0 +1,26 @@
+# LeetCode
+
+My LeetCode solutions in C, C++ and Python, moved here from the `leetcodes/`
+folder of my cs-practice repository. Each file is a standalone program with a
+`main` (or `if __name__ == '__main__':`) block that runs the examples.
+
+## Problems
+
+| # | Problem | C | C++ | Python |
+|---|---------|---|-----|--------|
+| 1 | Two Sum | [c](c/leetcode01_two_sum.c) | [cpp](cpp/leetcode01_two_sum.cpp) | [py](python3/leetcode01_two_sum.py) |
+| 70 | Climbing Stairs | | | [py](python3/leetcode70_climbing_stairs.py) |
+| 121 | Best Time to Buy and Sell Stock | | [cpp](cpp/leetcode121_to_123/leetcode121_buy_and_sell.cpp) | [py](python3/leetcode121_to_123/leetcode123_buy_and_sell.py) |
+| 198 | House Robber | | [cpp](cpp/leetcode198_house_robber.cpp) | [py](python3/leetcode198_house_robber.py) |
+| 4053 | (`minOperations`, first attempt, not passing yet) | | | [py](python3/leetcode4053/attempt1.py) |
+
+## Running
+
+```sh
+gcc -std=c99 -Wall -o leetcode01_two_sum c/leetcode01_two_sum.c && ./leetcode01_two_sum
+g++ -std=c++11 -o leetcode198_house_robber cpp/leetcode198_house_robber.cpp && ./leetcode198_house_robber
+python3 python3/leetcode198_house_robber.py
+```
+
+Compiled programs are ignored by `.gitignore`, so they can be built next to the
+sources without being committed.

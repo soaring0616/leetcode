@@ -1,0 +1,13 @@
+# Compiled C/C++ programs. The build lines at the top of each source file
+# (`g++ ... -o leetcode198_house_robber`) write an extensionless executable
+# named after the source, so ignore leetcode* files that have no extension.
+leetcode*
+!leetcode*/
+!leetcode*.*
+*.out
+*.o
+*.exe
+
+# Python
+__pycache__/
+*.pyc
