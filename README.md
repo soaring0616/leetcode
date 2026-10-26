@@ -1,36 +1,38 @@
 # LeetCode
 
 My LeetCode solutions in C, C++ and Python, moved here from the `leetcodes/`
-folder of my cs-practice repository. Each file is a standalone program with a
-`main` (or `if __name__ == '__main__':`) block that runs the examples.
+folder of my cs-practice repository. Each problem has its own folder, and each
+file in it is a standalone program whose `main` (or `if __name__ == '__main__':`)
+block checks the examples with `assert`.
 
 ## Problems
 
-| # | Problem | C | C++ | Python |
-|---|---------|---|-----|--------|
-| 0001 | Two Sum | [c](c/leetcode_0001_two_sum.c) | [cpp](cpp/leetcode_0001_two_sum.cpp) | [py](python3/leetcode_0001_two_sum.py) |
-| 0070 | Climbing Stairs | | | [py](python3/leetcode_0070_climbing_stairs.py) |
-| 0121 | Best Time to Buy and Sell Stock | | [cpp](cpp/leetcode121_to_123/leetcode_0121_buy_and_sell.cpp) | |
-| 0123 | Best Time to Buy and Sell Stock III | |  | [py](python3/leetcode121_to_123/leetcode_0123_buy_and_sell.py) |
-| 0198 | House Robber | | [cpp](cpp/leetcode_0198_house_robber.cpp) | [py](python3/leetcode_0198_house_robber.py) |
-| 4053 | Minimum Operations to Make Every Element Palindromic (`minOperations`, first attempt, not passing yet) | | | [py](python3/leetcode4053/attempt1.py) |
+| # | Problem | Difficulty | C | C++ | Python |
+|---|---------|------------|---|-----|--------|
+| 0001 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | [c](0001-two-sum/solution.c) | [cpp](0001-two-sum/solution.cpp) | [py](0001-two-sum/solution.py) |
+| 0070 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | Easy | | | [py](0070-climbing-stairs/solution.py) |
+| 0121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | | [cpp](0121-best-time-to-buy-and-sell-stock/solution.cpp) | [py](0121-best-time-to-buy-and-sell-stock/solution.py) |
+| 0198 | [House Robber](https://leetcode.com/problems/house-robber/) | Medium | | [cpp](0198-house-robber/solution.cpp) | [py](0198-house-robber/solution.py) |
+| 4053 | [Minimum Operations to Make Every Element Palindromic](https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/) (first attempt, not passing yet) | Medium | | | [py](4053-minimum-operations-to-make-every-element-palindromic/attempt1.py) |
 
 ## Running
 
+Run everything from the repository root. C and C++ programs are built into
+`build/`, which `.gitignore` keeps out of commits; create it once with
+`mkdir -p build`. The exact command is also on the `Build:` line at the top of
+each C/C++ file.
+
 ### c
 ```sh
-gcc -std=c99 -Wall -o leetcode_0001_two_sum c/leetcode_0001_two_sum.c && ./leetcode_0001_two_sum
+gcc -std=c99 -Wall -o build/0001_c 0001-two-sum/solution.c && ./build/0001_c
 ```
 
 ### c++
 ```sh
-g++ -std=c++11 -o leetcode_0198_house_robber cpp/leetcode_0198_house_robber.cpp && ./leetcode_0198_house_robber
+g++ -std=c++11 -Wall -o build/0198_cpp 0198-house-robber/solution.cpp && ./build/0198_cpp
 ```
 
 ### python
 ```sh
-python3 python3/leetcode_0198_house_robber.py
+python3 0198-house-robber/solution.py
 ```
-
-Compiled programs are ignored by `.gitignore`, so they can be built next to the
-sources without being committed.
