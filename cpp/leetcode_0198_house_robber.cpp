@@ -1,6 +1,6 @@
 
 
-// g++ -std=c++11 leetcode198_house_robber.cpp -o leetcode198_house_robber
+// g++ -std=c++11 leetcode_0198_house_robber.cpp -o leetcode_0198_house_robber
 
 #include<iostream>
 #include<vector>
