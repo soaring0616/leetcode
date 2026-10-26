@@ -36,3 +36,26 @@ g++ -std=c++11 -Wall -o build/0198_cpp 0198-house-robber/solution.cpp && ./build
 ```sh
 python3 0198-house-robber/solution.py
 ```
+
+## Adding a problem
+
+1. Make a folder named after the 4-digit number and the problem's URL slug, e.g.
+   `0121-best-time-to-buy-and-sell-stock/`, with `solution.c`, `solution.cpp`
+   and/or `solution.py` inside (`attemptN.py` for work that does not pass yet).
+2. Start each file with this header (`//` in C/C++, and `Build:` instead of `Run:`):
+   ```python
+   # 121. Best Time to Buy and Sell Stock (Easy)
+   # https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+   # Tags: Array, Dynamic Programming
+   # Status: AC 2026-10-26              <- or WA on [65] / TLE / local tests pass
+   # Approach: one pass; keep the lowest price so far and the best price - lowest
+   # Complexity: O(n) time, O(1) space
+   # Pitfall: (optional) what went wrong on the way
+   # Run: python3 0121-best-time-to-buy-and-sell-stock/solution.py
+   ```
+3. End with a test block that checks the examples and a few edge cases (empty or
+   single element, all equal, negatives) with `assert`, then prints
+   `all tests passed`. Large inputs go in a data file next to the solution, like
+   `0121-best-time-to-buy-and-sell-stock/tle_case.json`.
+4. Add a row to the table above, and commit one problem at a time, e.g.
+   `Add 0121 Best Time to Buy and Sell Stock (C++, Python)`.
