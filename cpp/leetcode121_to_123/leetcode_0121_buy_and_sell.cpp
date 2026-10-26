@@ -1,6 +1,6 @@
 
 
-// g++ -std=c++11 leetcode121_buy_and_sell.cpp -o leetcode121_buy_and_sell
+// g++ -std=c++11 leetcode_0121_buy_and_sell.cpp -o leetcode_0121_buy_and_sell
 
 #include <iostream>
 #include <vector>
