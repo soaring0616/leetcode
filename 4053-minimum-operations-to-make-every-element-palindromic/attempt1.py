@@ -1,5 +1,12 @@
-
-## [65] cannot pass
+# 4053. Minimum Operations to Make Every Element Palindromic (Medium)
+# https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/
+# Tags: TODO
+# Status: WA (noted as "[65] cannot pass"); on [65] this attempt returns 2, expected 5
+# Approach: for each number, estimate the distance to a nearby palindrome from its digits
+#           (special cases below 100), halve it (one operation changes a number by 2), sum
+# Complexity: O(n * d) time for n numbers of d digits, O(n) space
+# Run: python3 4053-minimum-operations-to-make-every-element-palindromic/attempt1.py
+# check_by_claude.py in this folder has a brute force and a reference answer to test against.
 
 
 class Solution:
@@ -49,64 +56,19 @@ class Solution:
         return ans
 
 
-## test by claude
+if __name__ == '__main__':
+    solution = Solution()
 
-import random, time
-def is_pal(v): s=str(v); return s==s[::-1]
+    cases = [
+        # examples, checked against the brute force in check_by_claude.py
+        ([10, 12, 14, 16], 9),
+        ([9, 10, 11, 10], 2),
+        ([125], 2),
+        # the case this attempt gets wrong: 65 -> 55 takes 5 operations
+        ([65], 5),
+    ]
+    for nums, expected in cases:
+        got = solution.minOperations(nums)
+        assert got == expected, f"{nums}: got {got}, expected {expected}"
 
-def brute(x):
-    k=0
-    while True:
-        if x-2*k > 0 and is_pal(x-2*k): return k
-        if is_pal(x+2*k): return k
-
-def user(x):
-    if x < 10:return 0
-    if x < 100:
-        if x %2 ==0:
-            if 10 <= x <= 15: return (x-8)/2
-            elif 16 <= x <=23: return abs(x-22)/2
-            else:
-                t = x/10; return min(abs(x-t*11), abs(x-(t+1)*11))/2
-        else:
-            t=x/10; return min(abs(x-t*11), abs(x-(t-1)*11))/2
-    s = str(x); l, r = len(s)-1; diff=[]
-    while l>r:
-        diff.append(abs(int(s[l])) - int(s[r])); l-=1; r+=1
-    return sum(d*10**i/2 for i, d in enumerate(diff))
-
-def min_ops(x: int) -> int:
-    s = str(x); L=len(s); t = x&1
-    h = (L+1) //2
-    p = int(s[:h])
-    cands = []
-
-    # 1. same length, same prefic --> mirror(p-1), mirror(p), mirror(p+1)
-
-    for q in (p-1, p, p+1):
-        qs = str(q)
-        if len(qs) == h and q>0:
-            cands.append(int(qs+qs[:L//2][::-1]))
-
-    # 2. L-1, L, L+1; first-d has the same parity with x; 
-    #    d0..0d & d9..9d
-
-    for length in (L-1, L, L+1):
-        if length < 1: continue
-
-        for d in range(1+(1-t), 10, 2):
-            ds = str(d)
-            if length == 1:
-                cands.append(d)
-            else:
-                mid = length - 2
-                cands.append(int(ds+'0'*mid+ds))
-                cands.append(int(ds+'9'*mid+ds))
-    return min( abs(x-c) for c in cands if c>0 and (c&1) ==1 )//2
-
-
-class Solution:
-    def minOperations(self, nums):
-        return sum(map(min_ops, nums))
-
-print("[65] test", user(65), "Correct", min_ops(65), "Brute-force", brute(65))
+    print("all tests passed")
