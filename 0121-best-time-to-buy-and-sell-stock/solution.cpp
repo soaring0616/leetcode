@@ -1,7 +1,13 @@
+// 121. Best Time to Buy and Sell Stock (Easy)
+// https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+// Tags: Array, Dynamic Programming
+// Status: local tests pass
+// Approach: one pass; keep the lowest price so far (mi) and the best v - mi
+// Complexity: O(n) time, O(1) space
+// Pitfall: ans must start at 0 (not trading is allowed), and mi needs min, not max
+// Build: g++ -std=c++11 -Wall -o build/0121_cpp 0121-best-time-to-buy-and-sell-stock/solution.cpp && ./build/0121_cpp
 
-
-// g++ -std=c++11 leetcode_0121_buy_and_sell.cpp -o leetcode_0121_buy_and_sell
-
+#include <cassert>
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -21,23 +27,18 @@ public:
 int main(){
     Solution solution;
 
-    vector<int> prices1 = {7,1,5,3,6,4};
-    int target1 = 5;
-
-    int result1 = solution.maxProfit(prices1);
-
-
-    cout << "Input array: [";
-    for (int i=0; i<prices1.size(); i++){
-        cout << prices1[i];
-        if (i < prices1.size() - 1){
-            cout << ", ";
-        }
+    struct Case { vector<int> prices; int expected; };
+    vector<Case> cases = {
+        {{7, 1, 5, 3, 6, 4}, 5},
+        {{7, 6, 4, 3, 1}, 0}, // falling prices: don't trade
+        {{5}, 0},             // a single day
+        {{2, 4, 1}, 2},       // the lowest price comes after the best sale
+        {{3, 3, 3}, 0},
+    };
+    for (Case& c : cases) {
+        assert(solution.maxProfit(c.prices) == c.expected);
     }
-    cout << "]\n";
 
-    cout << "Target Profit: " << target1 << "\n";
-    cout << "Test Output: " << result1 << "\n";
-
+    cout << "all tests passed\n";
     return 0;
 }

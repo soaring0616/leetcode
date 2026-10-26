@@ -1,3 +1,14 @@
+# 70. Climbing Stairs (Easy)
+# https://leetcode.com/problems/climbing-stairs/
+# Tags: Math, Dynamic Programming, Memoization
+# Status: local tests pass
+# Approach: ways(n) = ways(n-1) + ways(n-2): the last move is either 1 step or 2 steps
+#   climbStairs:    plain recursion
+#   climbStairs_dp: bottom-up table
+# Complexity: climbStairs exponential time (about 1.6^n, too slow for n = 45), O(n) stack;
+#             climbStairs_dp O(n) time, O(n) space
+# Run: python3 0070-climbing-stairs/solution.py
+
 from typing import List
 from functools import cache
 
@@ -19,14 +30,16 @@ class Solution:
 
         return dp[n]
 
+
 if __name__ == '__main__':
     solution = Solution()
 
+    cases = [(1, 1), (2, 2), (3, 3), (5, 8), (14, 610), (45, 1836311903)]
+    for n, expected in cases:
+        got = solution.climbStairs_dp(n)
+        assert got == expected, f"climbStairs_dp({n}): got {got}, expected {expected}"
+        if n <= 20:  # plain recursion is exponential, so only check it on small n
+            got = solution.climbStairs(n)
+            assert got == expected, f"climbStairs({n}): got {got}, expected {expected}"
 
-    for test_case in [2, 3, 14, 45]:
-        result = solution.climbStairs_dp(test_case)
-
-        print(f"Input array: {test_case}")
-        print(f"Output: {result}")
-
-        print('----------------')
+    print("all tests passed")

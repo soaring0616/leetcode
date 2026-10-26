@@ -1,7 +1,12 @@
+// 1. Two Sum (Easy)
+// https://leetcode.com/problems/two-sum/
+// Tags: Array, Hash Table
+// Status: local tests pass
+// Approach: one pass with a hash map from value to index; look up target - nums[i] before storing nums[i]
+// Complexity: O(n) time, O(n) space
+// Build: g++ -std=c++11 -Wall -o build/0001_cpp 0001-two-sum/solution.cpp && ./build/0001_cpp
 
-
-// g++ -std=c++11 leetcode01_two_sum.cpp -o leetcode01_two_sum
-
+#include <cassert>
 #include <iostream>
 #include <vector>
 #include <unordered_map>
@@ -31,28 +36,17 @@ public:
 int main(){
     Solution solution;
 
-    vector<int> nums = {2, 7, 11, 15};
-    int target = 9;
-
-    vector<int> result = solution.twoSum(nums, target);
-
-
-    cout << "Input array: [";
-    for (int i=0; i<nums.size(); i++){
-        cout << nums[i];
-        if (i < nums.size() - 1){
-            cout << ", ";
-        }
-    }
-    cout << "]\n";
-
-    cout << "Target Sum: " << target << "\n";
-    if (!result.empty()) {
-        cout << "Found indices: [" << result[0] << ", " << result[1] << "]\n";
-    } else {
-        cout << "Not found\n";
+    struct Case { vector<int> nums; int target; vector<int> expected; };
+    vector<Case> cases = {
+        {{2, 7, 11, 15}, 9, {0, 1}},
+        {{3, 2, 4}, 6, {1, 2}},
+        {{3, 3}, 6, {0, 1}},                // the same value twice
+        {{-1, -2, -3, -4, -5}, -8, {2, 4}}, // negative numbers
+    };
+    for (Case& c : cases) {
+        assert(solution.twoSum(c.nums, c.target) == c.expected);
     }
 
-
+    cout << "all tests passed\n";
     return 0;
 }

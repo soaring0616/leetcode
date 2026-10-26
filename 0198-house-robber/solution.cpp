@@ -1,7 +1,12 @@
+// 198. House Robber (Medium)
+// https://leetcode.com/problems/house-robber/
+// Tags: Array, Dynamic Programming
+// Status: local tests pass
+// Approach: bottom-up DP from the last house; memo[i] = max(nums[i] + memo[i+2], memo[i+1])
+// Complexity: O(n) time, O(n) space
+// Build: g++ -std=c++11 -Wall -o build/0198_cpp 0198-house-robber/solution.cpp && ./build/0198_cpp
 
-
-// g++ -std=c++11 leetcode_0198_house_robber.cpp -o leetcode_0198_house_robber
-
+#include <cassert>
 #include<iostream>
 #include<vector>
 
@@ -24,22 +29,18 @@ public:
 int main(){
     Solution solution;
 
-    vector<int> nums = {1, 2, 3, 1};
-
-    int result = solution.rob(nums);
-
-
-    cout << "Input array: [";
-    for (int i=0; i<nums.size(); i++){
-        cout << nums[i];
-        if (i < nums.size() - 1){
-            cout << ", ";
-        }
+    struct Case { vector<int> nums; int expected; };
+    vector<Case> cases = {
+        {{1, 2, 3, 1}, 4},
+        {{2, 7, 9, 3, 1}, 12},
+        {{5}, 5},          // a single house
+        {{2, 1, 1, 2}, 4}, // best is the first and the last, skipping two in a row
+        {{0, 0}, 0},
+    };
+    for (Case& c : cases) {
+        assert(solution.rob(c.nums) == c.expected);
     }
-    cout << "]\n";
 
-    cout << "Output result: " << result << "\n";
-
-
+    cout << "all tests passed\n";
     return 0;
 }
