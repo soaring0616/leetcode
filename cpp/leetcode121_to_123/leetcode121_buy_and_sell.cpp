@@ -9,10 +9,10 @@ using namespace std;
 class Solution{
 public:
     int maxProfit(vector<int>& prices){
-        int ans=9, mi=prices[0];
+        int ans=0, mi=prices[0];
         for(int& v:prices){
             ans=max(ans, v-mi);
-            mi=max(mi,v);
+            mi=min(mi,v);
         }
         return ans;
     }
