@@ -16,9 +16,18 @@ folder of my cs-practice repository. Each file is a standalone program with a
 
 ## Running
 
+### c
 ```sh
 gcc -std=c99 -Wall -o leetcode01_two_sum c/leetcode01_two_sum.c && ./leetcode01_two_sum
+```
+
+### c++
+```sh
 g++ -std=c++11 -o leetcode198_house_robber cpp/leetcode198_house_robber.cpp && ./leetcode198_house_robber
+```
+
+### python
+```sh
 python3 python3/leetcode198_house_robber.py
 ```
 
