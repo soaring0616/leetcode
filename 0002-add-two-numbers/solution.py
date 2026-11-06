@@ -1,44 +1,101 @@
 # 2. Add Two Numbers (Medium)
 # https://leetcode.com/problems/add-two-numbers/
-# Tags: Principal, Linked List, Math, Recursion
-# Approach: ways(n) = ways(n-1) + ways(n-2): the last move is either 1 step or 2 steps
-#   climbStairs:    plain recursion
-#   climbStairs_dp: bottom-up table
-# Complexity: climbStairs exponential time (about 1.6^n, too slow for n = 45), O(n) stack;
-#             climbStairs_dp O(n) time, O(n) space
-# Run: python3 0070-climbing-stairs/solution.py
+# Tags: Linked List, Math, Recursion
+# Approach: Traverse both linked lists simultaneously, adding corresponding node values and the carry.
+#           Use a dummy node to simplify the creation of the result list.
+#           In each iteration, calculate the sum (val1 + val2 + carry)
+#           Create a new node with the digit value (total % 10) and update the carry (total //10)
+# Complexity: O(max(m, n)) time, where m and n are lengths of the two linked lists.
+#             O(max(m, n)) space, used to store the newly created result linked list.
+# Run: python3.10 0070-climbing-stairs/solution.py
+# -----------------------------------
 
-from typing import List
-from functools import cache
+
+# Definition for singly-linked list.
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+# -----------------------------------
 
 class Solution:
-    def climbStairs(self, n: int) -> int:
-        if n <= 2:
-            return n
+    def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
+        """
+        :type l1: Optional[ListNode]
+        :type l2: Optional[ListNode]
+        :rtype: Optional[ListNode]
+        """
 
-        return self.climbStairs(n-1)+self.climbStairs(n-2)
+        dummy = ListNode(0)
+        current = dummy
+        carry = 0
 
-    def climbStairs_dp(self, n: int) -> int:
-        if n <=2:
-            return n
+        while l1 or l2 or carry:
+            val1 = l1.val if l1 else 0
+            val2 = l2.val if l2 else 0
 
-        dp = [0]*(n+1)
-        dp[1], dp[2] = 1, 2
-        for i in range(3, n+1):
-            dp[i] = dp[i-1] + dp[i-2]
+            total = val1 + val2 + carry
+            carry, remain = divmod(total, 10)
+            current.next = ListNode(remain)
+            current = current.next
 
-        return dp[n]
+            if l1: l1 = l1.next
+            if l2: l2 = l2.next
 
+        return dummy.next
+
+def list_to_linked_list(lst):
+    dummy = ListNode(0)
+    current = dummy
+    for val in lst:
+        current.next = ListNode(val)
+        current = current.next
+    return dummy.next
+
+def linked_list_to_list(node):
+    result = []
+    while node:
+        result.append(node.val)
+        node = node.next
+    return result
 
 if __name__ == '__main__':
     solution = Solution()
 
-    cases = [(1, 1), (2, 2), (3, 3), (5, 8), (14, 610), (45, 1836311903)]
-    for n, expected in cases:
-        got = solution.climbStairs_dp(n)
-        assert got == expected, f"climbStairs_dp({n}): got {got}, expected {expected}"
-        if n <= 20:  # plain recursion is exponential, so only check it on small n
-            got = solution.climbStairs(n)
-            assert got == expected, f"climbStairs({n}): got {got}, expected {expected}"
+    cases = [
+        ([2, 4, 3], [5, 6, 4], [7, 0, 8]),
+        ([0], [0], [0]),
+        ([9, 9, 9, 9, 9, 9, 9], [9, 9, 9, 9], [8, 9, 9, 9, 0, 0, 0, 1]),
+        ([1], [2], [3]),
+        ([5], [5], [0, 1]),
+        ([1, 8], [0], [1, 8]),
+        ([0], [1, 8], [1, 8]),
+        ([9, 9], [1], [0, 0, 1]),
+        ([1], [9, 9], [0, 0, 1]),
+        ([2, 4, 3], [5, 6, 4], [7, 0, 8]),
+        (
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [5, 6, 4],
+            [6, 6, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        ),
+        (
+            [5, 6, 4],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [6, 6, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        ),
+        ([9], [9], [8, 1]),
+        ([9, 9], [9, 9], [8, 9, 1]),
+        ([1, 2, 3], [4, 5, 6], [5, 7, 9]),
+        ([7, 8, 9], [1, 2, 3], [8, 0, 3, 1]),
+        ([1, 2, 3, 4, 5], [6, 7, 8], [7, 9, 1, 5, 5])
+    ]
+    for l1_test, l2_test, expected in cases:
+        l1 = list_to_linked_list(l1_test)
+        l2 = list_to_linked_list(l2_test)
+
+        result_node = solution.addTwoNumbers(l1, l2)
+        got = linked_list_to_list(result_node)
+
+        assert got == expected, f"addTwoNumbers({l1_lst}, {l2_lst}): got {got}, expected {expected}"
 
     print("all tests passed")
