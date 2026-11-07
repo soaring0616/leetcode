@@ -39,6 +39,11 @@ g++ -std=c++11 -Wall -o build/0198_cpp 0198-house-robber/solution.cpp && ./build
 python3 0198-house-robber/solution.py
 ```
 
+### rust
+```sh
+rustc -o build/2747_rs 2747-count-zero-request-server/solution.rs
+```
+
 ## Adding a problem
 
 1. Make a folder named after the 4-digit number and the problem's URL slug, e.g.
