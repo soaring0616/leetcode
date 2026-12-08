@@ -15,6 +15,7 @@ block checks the examples with `assert`.
 | 0121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | | [cpp](0121-best-time-to-buy-and-sell-stock/solution.cpp) | [py](0121-best-time-to-buy-and-sell-stock/solution.py) | |
 | 0198 | [House Robber](https://leetcode.com/problems/house-robber/) | Medium | | [cpp](0198-house-robber/solution.cpp) | [py](0198-house-robber/solution.py) |
 | 2747 | [Count Zero Request Servers](https://leetcode.com/problems/count-zero-request-servers)| Medium| [c](2747-count-zero-request-server/solution.c) | [cpp](2747-count-zero-request-server/solution.cpp) | [py](2747-count-zero-request-server/solution.py) | [rust](2747-count-zero-request-server/solution.rs) |
+| 2256 | [Minimum Average Difference]([https://leetcode.com/problems/count-zero-request-servers](https://leetcode.com/problems/minimum-average-difference/description/?envType=daily-question&envId=2026-12-08))| Medium| | [py](2256-minimum-average-difference/solution.py) |  |
 | 4053 | [Minimum Operations to Make Every Element Palindromic](https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/) (first attempt, not passing yet) | Medium | | | [py](4053-minimum-operations-to-make-every-element-palindromic/attempt1.py) | |
 
 ## Running
