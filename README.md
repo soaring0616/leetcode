@@ -14,6 +14,7 @@ block checks the examples with `assert`.
 | 0070 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)  |Easy | | | [py](0070-climbing-stairs/solution.py) | |
 | 0121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | | [cpp](0121-best-time-to-buy-and-sell-stock/solution.cpp) | [py](0121-best-time-to-buy-and-sell-stock/solution.py) | |
 | 0198 | [House Robber](https://leetcode.com/problems/house-robber/) | Medium | | [cpp](0198-house-robber/solution.cpp) | [py](0198-house-robber/solution.py) |
+| 2301 | [Match Substring After Replacement](https://leetcode.com/problems/match-substring-after-replacement/) | Hard | | | [py](2301-match-substring-after-replacement/solution.py) |
 | 2747 | [Count Zero Request Servers](https://leetcode.com/problems/count-zero-request-servers)| Medium| [c](2747-count-zero-request-server/solution.c) | [cpp](2747-count-zero-request-server/solution.cpp) | [py](2747-count-zero-request-server/solution.py) | [rust](2747-count-zero-request-server/solution.rs) |
 | 2256 | [Minimum Average Difference](https://leetcode.com/problems/count-zero-request-servers)| Medium | | | [py](2256-minimum-average-difference/solution.py) |  |
 | 3884 | [First Matching Character From Both Ends](https://leetcode.com/problems/count-zero-request-servers)| Easy | | | [py](3884-first-matching-character-from-both-ends) |  |
