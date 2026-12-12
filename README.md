@@ -13,15 +13,10 @@ block checks the examples with `assert`.
 | 0002 | [Add Two Numbers](https://leetcode.com/problems/add-two-numbers/) |Medium | [c](0002-add-two-numbers/solution.c) | [cpp](0002-add-two-numbers/solution.cpp) | [c](0002-add-two-numbers/solution.py) | |
 | 0070 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)  |Easy | | | [py](0070-climbing-stairs/solution.py) | |
 | 0121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | | [cpp](0121-best-time-to-buy-and-sell-stock/solution.cpp) | [py](0121-best-time-to-buy-and-sell-stock/solution.py) | |
-<<<<<<< HEAD
-| 0198 | [House Robber](https://leetcode.com/problems/house-robber/) | Medium | | [cpp](0198-house-robber/solution.cpp) | [py](0198-house-robber/solution.py) |
-| 1267 | [Count Servers that Communicate]()) |  | | | |
-| 1882 | [Process Tasks Using Servers]([https://leetcode.com/problems/house-robber/](https://leetcode.com/problems/process-tasks-using-servers/)) |  | | | |
-| 2301 | [Match Substring After Replacement](https://leetcode.com/problems/match-substring-after-replacement/) | Hard | | | [py](2301-match-substring-after-replacement/solution.py) |
-=======
 | 0198 | [House Robber](https://leetcode.com/problems/house-robber/) | Medium | | [cpp](0198-house-robber/solution.cpp) | [py](0198-house-robber/solution.py) | |
-| 1882 | [Process Tasks Using Servers](https://leetcode.com/problems/process-tasks-using-servers) | Medium | [c](1882-process-tasks-using-servers/solution.c) | [cpp](1882-process-tasks-using-servers/solution.cpp) | [py](1882-process-tasks-using-servers/solution.py) | [rs](1882-process-tasks-using-servers/solution.rs) |
->>>>>>> a2c411e (add 1882 process tasks using servers)
+| 1267 | [Count Servers that Communicate]() |  | | | | |
+| 1882 | [Process Tasks Using Servers](https://leetcode.com/problems/process-tasks-using-servers) | Medium | | | [py](1882-process-tasks-using-servers/solution.py) | |
+| 2301 | [Match Substring After Replacement](https://leetcode.com/problems/match-substring-after-replacement/) | Hard | | | [py](2301-match-substring-after-replacement/solution.py) | |
 | 2747 | [Count Zero Request Servers](https://leetcode.com/problems/count-zero-request-servers)| Medium| [c](2747-count-zero-request-server/solution.c) | [cpp](2747-count-zero-request-server/solution.cpp) | [py](2747-count-zero-request-server/solution.py) | [rust](2747-count-zero-request-server/solution.rs) |
 | 2256 | [Minimum Average Difference](https://leetcode.com/problems/count-zero-request-servers)| Medium | | | [py](2256-minimum-average-difference/solution.py) |  |
 | 3884 | [First Matching Character From Both Ends](https://leetcode.com/problems/count-zero-request-servers)| Easy | | | [py](3884-first-matching-character-from-both-ends) |  |
