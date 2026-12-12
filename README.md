@@ -20,6 +20,7 @@ block checks the examples with `assert`.
 | 2747 | [Count Zero Request Servers](https://leetcode.com/problems/count-zero-request-servers)| Medium| [c](2747-count-zero-request-server/solution.c) | [cpp](2747-count-zero-request-server/solution.cpp) | [py](2747-count-zero-request-server/solution.py) | [rust](2747-count-zero-request-server/solution.rs) |
 | 2256 | [Minimum Average Difference](https://leetcode.com/problems/minimum-average-difference/)| Medium | | | [py](2256-minimum-average-difference/solution.py) |  |
 | 3884 | [First Matching Character From Both Ends](https://leetcode.com/problems/first-matching-character-from-both-ends/)| Easy | | | [py](3884-first-matching-character-from-both-ends/solution.py) |  |
+| 3983 | [Subsequence After One Replacement](https://leetcode.com/problems/subsequence-after-one-replacement/| Medium | | | [py](3983-subsequence-after-one-replacement/solution.py) |  |
 | 4053 | [Minimum Operations to Make Every Element Palindromic](https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/) (first attempt, not passing yet) | Medium | | | [py](4053-minimum-operations-to-make-every-element-palindromic/attempt1.py) | |
 
 ## Running
